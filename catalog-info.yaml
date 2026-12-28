@@ -1,0 +1,23 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: terraform-google-secrets
+  namespace: altissimo
+  description: Manages Google Cloud Secret Manager secrets, versions, IAM bindings, and optional password generation
+  annotations:
+    github.com/project-slug: altissimo-hq/terraform-google-secrets
+    altissimo.io/terraform-registry: altissimo-hq/secrets/google
+  tags:
+    - secret-manager
+    - google
+    - terraform
+    - terraform-modules
+  links:
+    - url: https://registry.terraform.io/modules/altissimo-hq/secrets/google/latest
+      title: Terraform Registry
+      icon: web
+spec:
+  type: terraform-module
+  lifecycle: production
+  owner: group:default/altissimo-agent
+  system: altissimo/terraform-modules

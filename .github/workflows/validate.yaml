@@ -1,0 +1,60 @@
+name: validate
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: '${{ github.workflow }}-${{ github.head_ref || github.ref }}'
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: 'terraform validate & test (google ${{ matrix.google_version }})'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - google_version: '7.0.0'
+            random_version: '3.7.1'
+          - google_version: 'latest'
+            random_version: 'latest'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+      - name: Pin provider versions for this run
+        run: |
+          if [ "${{ matrix.google_version }}" = "latest" ]; then
+            GOOGLE_CONSTRAINT="> 0"
+          else
+            GOOGLE_CONSTRAINT="= ${{ matrix.google_version }}"
+          fi
+          if [ "${{ matrix.random_version }}" = "latest" ]; then
+            RANDOM_CONSTRAINT="> 0"
+          else
+            RANDOM_CONSTRAINT="= ${{ matrix.random_version }}"
+          fi
+          cat > override.tf <<EOF
+          terraform {
+            required_providers {
+              google = {
+                source  = "hashicorp/google"
+                version = "${GOOGLE_CONSTRAINT}"
+              }
+              random = {
+                source  = "hashicorp/random"
+                version = "${RANDOM_CONSTRAINT}"
+              }
+            }
+          }
+          EOF
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false
+      - run: terraform validate
+      - run: terraform test
