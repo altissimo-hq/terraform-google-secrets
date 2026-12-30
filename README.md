@@ -1,5 +1,14 @@
 # Altissimo - Google Secret Manager Secrets (Terraform Module)
 
+[![Validate](https://github.com/altissimo-hq/terraform-google-secrets/actions/workflows/validate.yaml/badge.svg)](https://github.com/altissimo-hq/terraform-google-secrets/actions/workflows/validate.yaml)
+[![Terraform Registry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.terraform.io%2Fv1%2Fmodules%2Faltissimo-hq%2Fsecrets%2Fgoogle&query=%24.version&label=Terraform%20Registry&prefix=v&logo=terraform&logoColor=white&color=7B42BC)](https://registry.terraform.io/modules/altissimo-hq/secrets/google/latest)
+[![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.terraform.io%2Fv1%2Fmodules%2Faltissimo-hq%2Fsecrets%2Fgoogle&query=%24.downloads&label=downloads&color=blue)](https://registry.terraform.io/modules/altissimo-hq/secrets/google/latest)
+[![Terraform >=1.11](https://img.shields.io/badge/Terraform-%3E%3D1.11-844FBA?logo=terraform&logoColor=white)](https://github.com/altissimo-hq/terraform-google-secrets/blob/main/versions.tf)
+[![Google Provider >=7.0](https://img.shields.io/badge/google-%3E%3D7.0-4285F4?logo=googlecloud&logoColor=white)](https://registry.terraform.io/providers/hashicorp/google/latest)
+[![Random Provider >=3.7.1](https://img.shields.io/badge/random-%3E%3D3.7.1-5C4EE5?logo=hashicorp&logoColor=white)](https://registry.terraform.io/providers/hashicorp/random/latest)
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-altissimo--hq%2Fagent--skills-0A7EA4)](https://github.com/altissimo-hq/agent-skills)
+[![License](https://img.shields.io/github/license/altissimo-hq/terraform-google-secrets)](https://github.com/altissimo-hq/terraform-google-secrets/blob/main/LICENSE)
+
 Manages a project's Google Cloud Secret Manager secrets, per-secret IAM bindings,
 optional secret versions (standard, write-only, or auto-generated passwords), and
 optional unmanaged-secret drift detection.
